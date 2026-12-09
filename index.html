@@ -326,8 +326,19 @@ body:has(#view-sanctuary.active){background:var(--violet-bg)}
 .sharebar button{border:0;background:var(--violet);color:var(--violet-ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.85rem;white-space:nowrap}
 .viewer .vtop .vedit{margin-right:8px}
 
+/* settings */
+.gear{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--violet);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.setup .back{border:0;background:transparent;color:var(--violet);font-weight:700;display:flex;align-items:center;gap:4px;padding:0;margin-top:4px}
+.setup h2{margin-top:14px;font-size:1.7rem}
+.setup h3{font-size:1.1rem}
+.gcard .gtop{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.gcard .glogo{width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.gcard .gtop .lead{margin-top:0;font-size:.9rem;word-break:break-all}
+.gbtn{margin-top:12px;background:var(--violet);color:var(--violet-ink)}
+#g-setup input{width:100%;font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 14px;margin-top:10px}
+.gcard .row .btn{width:auto}
+
 #view-sanctuary .btn.drive{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--violet);color:var(--violet-ink);box-shadow:0 8px 22px rgba(123,63,228,.25)}
-#view-sanctuary .drive-status{text-align:center;margin-top:8px}
 </style>
 </head>
 <body>
@@ -460,12 +471,9 @@ body:has(#view-sanctuary.active){background:var(--violet-bg)}
   <section class="view" id="view-sanctuary" role="tabpanel">
     <div class="sanc-head">
       <div><h1>Sanctuary</h1><p class="lead">Quotes, recordings, videos and images from your path.</p></div>
-      <button class="linkish" id="sanc-backup">Backup</button>
+      <button class="gear" id="sanc-settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
-    <button class="btn drive" id="sanc-drive"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 4h8l5 9-4 7H7l-4-7z"/><path d="M8 4l4 7-4 9M16 4l-4 7 4 9M3 13h18"/></svg>Save to Google Drive</button>
-    <p class="hint drive-status" id="drive-status" style="display:none"></p>
-    <p class="hint" style="text-align:center;margin-top:6px">Opens the share sheet: pick <b>Drive</b>, then your Sanctuary folder. <button class="linkish" id="drive-setup">Direct upload setup</button></p>
-    <input type="file" id="cam-input" accept="image/*" capture="environment" hidden>
+    <div id="sanc-main">
     <div class="addbar">
       <button type="button" data-add="quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h4v5c0 2-1 3.5-3 4M14 7h4v5c0 2-1 3.5-3 4"/></svg>Quote</button>
       <button type="button" data-add="video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>YouTube</button>
@@ -478,8 +486,37 @@ body:has(#view-sanctuary.active){background:var(--violet-bg)}
     <div class="sharebar" id="sharebar"><span id="sharebar-text"></span><button type="button" id="share-sel">Share these</button></div>
     <div class="grid" id="sanc-grid"></div>
     <p class="sanc-empty" id="sanc-empty">Nothing here yet. Add a quote, a recording, a YouTube link or an image.</p>
-    <p class="hint" style="text-align:center;margin-top:20px">Everything is kept on this phone. Backup saves it as one file you can keep in Drive; <button class="linkish" id="sanc-restore">Restore</button> loads it back.</p>
+    </div>
+
+    <!-- settings page -->
+    <div id="sanc-setup" class="setup" hidden>
+      <button class="back" id="setup-back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Sanctuary</button>
+      <h2>Settings</h2>
+      <div class="card gcard">
+        <div class="gtop"><span class="glogo"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.4z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14a6 6 0 0 1 0-3.8V7.6H3.1a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.6l3.3 2.6C7.2 7.8 9.4 6 12 6z"/></svg></span><div><b>Google Drive</b><p class="lead" id="g-status">Not connected</p></div></div>
+        <div id="g-notconnected">
+          <p class="lead">Sign in with your Gmail account to keep a copy of your sanctuary in a <b>Sanctuary</b> folder on Google Drive.</p>
+          <button class="btn gbtn" id="g-signin">Sign in with Google</button>
+        </div>
+        <div id="g-connected" hidden>
+          <button class="btn gbtn" id="g-backup">Back up to Drive</button>
+          <p class="hint" id="g-progress" style="text-align:center;margin-top:10px"></p>
+          <div class="row" style="margin-top:14px"><button class="btn secondary" id="g-restore" style="flex:1">Restore from Drive</button><button class="btn secondary" id="g-signout" style="flex:1">Sign out</button></div>
+        </div>
+        <div id="g-setup" hidden>
+          <p class="lead">One-time: this app needs its own Google key before sign-in works. Paste the OAuth client ID here.</p>
+          <input type="text" id="g-cid" placeholder="…apps.googleusercontent.com">
+          <button class="btn secondary" id="g-cid-save" style="margin-top:10px">Save key</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>On this phone</h3>
+        <p class="lead" id="local-stats"></p>
+        <div class="row" style="margin-top:12px"><button class="btn secondary" id="sanc-backup" style="flex:1">Export file</button><button class="btn secondary" id="sanc-restore" style="flex:1">Import file</button></div>
+      </div>
+    </div>
     <input type="file" id="sanc-restore-file" accept=".json,application/json" hidden>
+    <input type="file" id="cam-input" accept="image/*" capture="environment" hidden>
   </section>
 </div>
 
@@ -912,24 +949,7 @@ document.getElementById('v-edit').addEventListener('click',()=>{if(!current)retu
 });
 document.getElementById('v-delete').addEventListener('click',async()=>{if(!current)return;if(!confirm('Delete this from your sanctuary?'))return;await del(current.id);closeViewer();await load();});
 
-/* ---- backup / restore ---- */
 const b64=blob=>new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.readAsDataURL(blob);});
-document.getElementById('sanc-backup').addEventListener('click',async()=>{
-  if(!items.length){alert('Nothing to back up yet.');return;}
-  const out=[];for(const i of items){const o={...i};if(i.blob){o.data=await b64(i.blob);o.mime=i.blob.type;delete o.blob;}out.push(o);}
-  const blob=new Blob([JSON.stringify({app:'stillness-sanctuary',version:1,exported:new Date().toISOString(),items:out})],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sanctuary-backup-'+todayKey()+'.json';document.body.appendChild(a);a.click();a.remove();
-});
-document.getElementById('sanc-restore').addEventListener('click',()=>document.getElementById('sanc-restore-file').click());
-document.getElementById('sanc-restore-file').addEventListener('change',async e=>{
-  const f=e.target.files[0];if(!f)return;e.target.value='';
-  try{const j=JSON.parse(await f.text());if(j.app!=='stillness-sanctuary')throw 0;
-    let n=0;for(const o of j.items){const it={...o};if(o.data){const bin=atob(o.data);const u8=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);it.blob=new Blob([u8],{type:o.mime||'application/octet-stream'});delete it.data;}
-      if(!items.find(x=>x.id===it.id)){await put(it);n++;}}
-    await load();alert(n?`Restored ${n} item${n===1?'':'s'}.`:'Everything in that backup is already here.');
-  }catch(err){alert('That file isn’t a Sanctuary backup.');}
-});
-
 /* ---- items shared from other apps (WhatsApp etc.) ---- */
 let onSheetClosed=null;
 const _closeSheet=closeSheet;closeSheet=function(){_closeSheet();const f=onSheetClosed;onSheetClosed=null;if(f)setTimeout(f,250);};
@@ -949,19 +969,42 @@ async function processInbox(){
 window.addEventListener('load',()=>{if(location.search.includes('shared=1'))history.replaceState(null,'',location.pathname);processInbox();});
 window.addEventListener('focus',processInbox);
 
-/* ---- Google Drive: one-click save to a “Sanctuary” folder ---- */
-const DRIVE_SCOPE='https://www.googleapis.com/auth/drive.file';
-let gToken=null;
-function driveClientId(){return LS('driveClientId')||'';}
+/* ---- Settings page ---- */
+const mainEl=document.getElementById('sanc-main'),setupEl=document.getElementById('sanc-setup');
+function showSetup(on){mainEl.hidden=on;setupEl.hidden=!on;if(on){renderLocalStats();refreshGoogleUI();}window.scrollTo(0,0);}
+document.getElementById('sanc-settings').addEventListener('click',()=>showSetup(true));
+document.getElementById('setup-back').addEventListener('click',()=>showSetup(false));
+function renderLocalStats(){const n={quote:0,video:0,audio:0,image:0,doc:0};let bytes=0;items.forEach(i=>{n[i.type]=(n[i.type]||0)+1;if(i.blob)bytes+=i.blob.size;});
+  document.getElementById('local-stats').textContent=`${items.length} item${items.length===1?'':'s'} · ${n.quote} quotes, ${n.video} videos, ${n.audio} recordings, ${n.image} images, ${n.doc} documents · ${(bytes/1048576).toFixed(1)} MB`;}
+
+/* ---- Google Drive (sign in with Google → Sanctuary folder) ---- */
+const GOOGLE_CLIENT_ID='';  // set once; the settings page asks for it until it is filled in
+const DRIVE_SCOPE='https://www.googleapis.com/auth/drive.file openid email';
+const clientId=()=>GOOGLE_CLIENT_ID||LS('driveClientId')||'';
+let gAuth=LS('gauth')||null;   // {token,exp,email}
+const gStatus=document.getElementById('g-status'),gProg=document.getElementById('g-progress');
+function refreshGoogleUI(){
+  const has=!!clientId();const ok=gAuth&&gAuth.exp>Date.now();
+  document.getElementById('g-setup').hidden=has;document.getElementById('g-notconnected').hidden=!has||!!gAuth;document.getElementById('g-connected').hidden=!has||!gAuth;
+  gStatus.textContent=!has?'Needs a one-time key':gAuth?('Connected as '+gAuth.email+(ok?'':' · will reconnect')):'Not connected';
+  const t=LS('driveLast');gProg.textContent=t?'Last backup '+new Date(t).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+}
+document.getElementById('g-cid-save').addEventListener('click',()=>{const v=document.getElementById('g-cid').value.trim();if(!v)return;LS('driveClientId',v);refreshGoogleUI();});
 function loadGIS(){return new Promise((res,rej)=>{if(window.google?.accounts?.oauth2)return res();const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.onload=res;sc.onerror=()=>rej(new Error('offline'));document.head.appendChild(sc);});}
-function getToken(){return new Promise((res,rej)=>{const tc=google.accounts.oauth2.initTokenClient({client_id:driveClientId(),scope:DRIVE_SCOPE,callback:r=>r&&r.access_token?res(r.access_token):rej(new Error('denied'))});tc.requestAccessToken({prompt:gToken?'':'consent'});});}
-async function gfetch(url,opt={}){const r=await fetch(url,{...opt,headers:{Authorization:'Bearer '+gToken,...(opt.headers||{})}});if(r.status===401){gToken=null;throw new Error('expired');}if(!r.ok)throw new Error('drive '+r.status);return r.json();}
+function requestToken(interactive){return new Promise((res,rej)=>{const tc=google.accounts.oauth2.initTokenClient({client_id:clientId(),scope:DRIVE_SCOPE,hint:gAuth?.email||undefined,callback:r=>r&&r.access_token?res(r):rej(new Error(r?.error||'denied')),error_callback:e=>rej(new Error(e?.type||'denied'))});tc.requestAccessToken({prompt:interactive?'select_account':''});});}
+async function signIn(interactive){
+  await loadGIS();const r=await requestToken(interactive);
+  const me=await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+r.access_token}}).then(x=>x.json()).catch(()=>({}));
+  gAuth={token:r.access_token,exp:Date.now()+(r.expires_in||3600)*1000-60000,email:me.email||gAuth?.email||'Google account'};LS('gauth',gAuth);refreshGoogleUI();
+}
+async function ensureToken(){if(gAuth&&gAuth.exp>Date.now())return;await signIn(false);}
+document.getElementById('g-signin').addEventListener('click',async()=>{gStatus.textContent='Signing in…';try{await signIn(true);}catch(e){gStatus.textContent=e.message==='offline'?'No connection':'Sign-in cancelled';setTimeout(refreshGoogleUI,2500);}});
+document.getElementById('g-signout').addEventListener('click',()=>{try{google?.accounts?.oauth2?.revoke(gAuth?.token,()=>{});}catch(e){}gAuth=null;try{localStorage.removeItem('gauth');}catch(e){}refreshGoogleUI();});
+async function gfetch(url,opt={}){const r=await fetch(url,{...opt,headers:{Authorization:'Bearer '+gAuth.token,...(opt.headers||{})}});if(r.status===401){gAuth.exp=0;throw new Error('expired');}if(!r.ok)throw new Error('Drive error '+r.status);return r.json();}
 async function driveFolder(){
   const q=encodeURIComponent("name='Sanctuary' and mimeType='application/vnd.google-apps.folder' and trashed=false");
-  const j=await gfetch('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id)');
-  if(j.files?.length)return j.files[0].id;
-  const c=await gfetch('https://www.googleapis.com/drive/v3/files',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Sanctuary',mimeType:'application/vnd.google-apps.folder'})});
-  return c.id;
+  const j=await gfetch('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id)');if(j.files?.length)return j.files[0].id;
+  return (await gfetch('https://www.googleapis.com/drive/v3/files',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Sanctuary',mimeType:'application/vnd.google-apps.folder'})})).id;
 }
 async function driveUpload(meta,blob,existingId){
   const fd=new FormData();fd.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));fd.append('file',blob);
@@ -977,49 +1020,41 @@ function itemFile(i){
   const ext=(i.blob.type.split('/')[1]||'bin').replace('mpeg','mp3').replace('jpeg','jpg').split(';')[0];
   return{name:safe(`${i.type==='audio'?'Recording':'Image'} – ${i.title||stamp}`)+'.'+ext,blob:i.blob};
 }
-const driveBtn=document.getElementById('sanc-drive'),driveStatus=document.getElementById('drive-status');
-function dstat(t){driveStatus.textContent=t;driveStatus.style.display=t?'':'none';}
-async function sendViaShare(){
-  if(!items.length){dstat('Nothing to save yet.');return;}
-  if(!navigator.share||!navigator.canShare){dstat('Sharing isn’t available here. Use Backup instead.');return;}
-  dstat('Preparing files…');
-  const todo=items.filter(i=>!i.sharedAt);const files=[];
-  for(const i of todo){const f=itemFile(i);files.push(new File([f.blob],f.name,{type:f.blob.type||'application/octet-stream'}));}
-  const out=[];for(const i of items){const o={...i};if(i.blob){o.data=await b64(i.blob);o.mime=i.blob.type;delete o.blob;}out.push(o);}
-  files.push(new File([JSON.stringify({app:'stillness-sanctuary',version:1,exported:new Date().toISOString(),items:out})],'sanctuary-backup.json',{type:'application/json'}));
-  if(!navigator.canShare({files})){dstat('Too many files to send at once. Use Backup instead.');return;}
-  try{await navigator.share({files,title:'Sanctuary'});for(const i of todo){i.sharedAt=Date.now();await put(i);}LS('driveLast',Date.now());dstat(`Sent ${todo.length} new item${todo.length===1?'':'s'} and the backup. In Drive, choose the Sanctuary folder.`);}
-  catch(e){dstat(e.name==='AbortError'?'':'Could not share.');}
-}
-async function saveToDrive(){
-  if(!driveClientId()){await sendViaShare();return;}
-  if(!items.length){dstat('Nothing to save yet.');return;}
-  driveBtn.disabled=true;
+const backupJson=async()=>{const out=[];for(const i of items){const o={...i};if(i.blob){o.data=await b64(i.blob);o.mime=i.blob.type;delete o.blob;}out.push(o);}
+  return new Blob([JSON.stringify({app:'stillness-sanctuary',version:1,exported:new Date().toISOString(),items:out})],{type:'application/json'});};
+const gBackup=document.getElementById('g-backup');
+gBackup.addEventListener('click',async()=>{
+  gBackup.disabled=true;
   try{
-    dstat('Connecting to Google Drive…');await loadGIS();if(!gToken)gToken=await getToken();
-    const folder=await driveFolder();let n=0,done=0;const todo=items.filter(i=>!i.driveId);
-    for(const i of todo){dstat(`Saving ${++done} of ${todo.length}…`);const f=itemFile(i);const r=await driveUpload({name:f.name,parents:[folder]},f.blob);i.driveId=r.id;await put(i);n++;}
-    dstat('Saving backup file…');
-    const out=[];for(const i of items){const o={...i};if(i.blob){o.data=await b64(i.blob);o.mime=i.blob.type;delete o.blob;}out.push(o);}
-    const bk=new Blob([JSON.stringify({app:'stillness-sanctuary',version:1,exported:new Date().toISOString(),items:out})],{type:'application/json'});
+    gProg.textContent='Connecting…';await loadGIS();await ensureToken();
+    const folder=await driveFolder();const todo=items.filter(i=>!i.driveId);let d=0;
+    for(const i of todo){gProg.textContent=`Uploading ${++d} of ${todo.length}…`;const f=itemFile(i);const r=await driveUpload({name:f.name,parents:[folder]},f.blob);i.driveId=r.id;await put(i);}
+    gProg.textContent='Saving backup file…';
     const q=encodeURIComponent(`name='sanctuary-backup.json' and '${folder}' in parents and trashed=false`);
     const ex=await gfetch('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id)');
-    await driveUpload(ex.files?.length?{name:'sanctuary-backup.json'}:{name:'sanctuary-backup.json',parents:[folder]},bk,ex.files?.[0]?.id);
-    LS('driveLast',Date.now());dstat(n?`Saved ${n} new item${n===1?'':'s'} to Drive › Sanctuary.`:'Drive › Sanctuary is up to date.');
-  }catch(e){dstat(e.message==='offline'?'No connection. Try again when online.':e.message==='denied'?'Google sign-in was cancelled.':e.message==='expired'?'Signed out of Google. Tap again to reconnect.':'Could not save to Drive ('+e.message+').');}
-  driveBtn.disabled=false;
-}
-driveBtn.addEventListener('click',saveToDrive);
-document.getElementById('drive-setup').addEventListener('click',openDriveSetup);
-function openDriveSetup(){
-  draft=null;sTitle.textContent='Connect Google Drive';
-  sBody.innerHTML=`<p class="lead">Optional. Paste the Google OAuth client ID for this app (from Google Cloud Console → Credentials). After this, “Save to Drive” uploads everything to a <b>Sanctuary</b> folder in your Drive in one tap.</p>
-    <label class="f">Client ID <input type="text" id="f-cid" placeholder="…apps.googleusercontent.com" value="${esc(driveClientId())}"></label>`;
-  sSave.disabled=false;sSave.textContent='Save & connect';sheet.classList.add('on');document.body.style.overflow='hidden';
-  sSave.onclick=()=>{const v=document.getElementById('f-cid').value.trim();if(!v)return;LS('driveClientId',v);sSave.onclick=null;sSave.textContent='Save';closeSheet();saveToDrive();};
-}
-document.getElementById('sheet-cancel').addEventListener('click',()=>{sSave.onclick=null;sSave.textContent='Save';});
-(function(){const t=LS('driveLast');if(t)dstat('Last saved to Drive '+new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'})+'.');})();
+    await driveUpload(ex.files?.length?{name:'sanctuary-backup.json'}:{name:'sanctuary-backup.json',parents:[folder]},await backupJson(),ex.files?.[0]?.id);
+    LS('driveLast',Date.now());gProg.textContent=todo.length?`Backed up ${todo.length} new item${todo.length===1?'':'s'} to Drive › Sanctuary.`:'Drive › Sanctuary is already up to date.';
+  }catch(e){gProg.textContent=e.message==='offline'?'No connection. Try again when online.':e.message==='expired'?'Signed out of Google. Tap again to reconnect.':'Could not back up ('+e.message+').';if(e.message==='expired')refreshGoogleUI();}
+  gBackup.disabled=false;
+});
+async function restoreFromData(j){if(j.app!=='stillness-sanctuary')throw 0;let n=0;
+  for(const o of j.items){const it={...o};if(o.data){const bin=atob(o.data);const u8=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);it.blob=new Blob([u8],{type:o.mime||'application/octet-stream'});delete it.data;}
+    if(!items.find(x=>x.id===it.id)){await put(it);n++;}}
+  await load();return n;}
+document.getElementById('g-restore').addEventListener('click',async()=>{
+  try{gProg.textContent='Looking for your backup…';await loadGIS();await ensureToken();const folder=await driveFolder();
+    const q=encodeURIComponent(`name='sanctuary-backup.json' and '${folder}' in parents and trashed=false`);
+    const ex=await gfetch('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id)');if(!ex.files?.length){gProg.textContent='No backup found in Drive › Sanctuary yet.';return;}
+    const r=await fetch(`https://www.googleapis.com/drive/v3/files/${ex.files[0].id}?alt=media`,{headers:{Authorization:'Bearer '+gAuth.token}});const n=await restoreFromData(await r.json());
+    gProg.textContent=n?`Restored ${n} item${n===1?'':'s'} from Drive.`:'Everything in Drive is already here.';renderLocalStats();
+  }catch(e){gProg.textContent='Could not restore ('+(e.message||'bad file')+').';}
+});
+/* local export / import */
+document.getElementById('sanc-backup').addEventListener('click',async()=>{if(!items.length){alert('Nothing to export yet.');return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(await backupJson());a.download='sanctuary-backup-'+todayKey()+'.json';document.body.appendChild(a);a.click();a.remove();});
+document.getElementById('sanc-restore').addEventListener('click',()=>document.getElementById('sanc-restore-file').click());
+document.getElementById('sanc-restore-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';
+  try{const n=await restoreFromData(JSON.parse(await f.text()));alert(n?`Restored ${n} item${n===1?'':'s'}.`:'Everything in that file is already here.');renderLocalStats();}catch(err){alert('That file isn’t a Sanctuary backup.');}});
 
 load();
 })();
