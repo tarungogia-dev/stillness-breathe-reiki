@@ -298,6 +298,36 @@ body:has(#view-sanctuary.active){background:var(--violet-bg)}
 #sheet textarea:focus,#sheet input:focus{outline:3px solid var(--violet);outline-offset:0}
 .viewer .vaudio .disc{background:radial-gradient(circle at 40% 35%,#F3E9FF,#B98CFF 60%,#5A2BB5)}
 .viewer .vtop button{background:rgba(201,166,255,.22)}
+
+/* camera / scan */
+.addbar{grid-template-columns:repeat(5,1fr);gap:6px}
+.addbar button{padding:12px 2px;font-size:.78rem}
+#view-sanctuary .addbar button.cam{background:var(--violet);color:var(--violet-ink);border-color:transparent}
+.shots{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;min-height:96px}
+.shots img{height:88px;width:66px;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex-shrink:0}
+.shots .more{height:88px;width:66px;border-radius:10px;border:2px dashed var(--violet);background:transparent;color:var(--violet);font-weight:700;font-size:1.6rem;flex-shrink:0}
+.shots .emptyhint{color:var(--muted);font-size:.9rem;align-self:center}
+.saveas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.saveas button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 6px;font-weight:700;font-size:.85rem;line-height:1.25}
+.saveas button[aria-pressed="true"]{background:var(--violet);color:var(--violet-ink);border-color:transparent}
+.saveas button small{display:block;font-weight:600;opacity:.75;font-size:.75rem}
+.item .doc{display:flex;align-items:center;gap:12px;padding:14px 14px 4px}
+.item .doc .ic{width:44px;height:52px;border-radius:8px;background:var(--violet-soft);color:var(--violet);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.7rem;letter-spacing:.04em;flex-shrink:0;border:1px solid var(--line)}
+.viewer .vdoc{text-align:center;padding:20px 28px;max-width:420px}
+.viewer .vdoc .big{width:120px;height:150px;margin:0 auto 20px;border-radius:14px;background:linear-gradient(160deg,#EDE3FF,#B98CFF);color:#2B2638;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;letter-spacing:.06em;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.viewer .vdoc .btn{margin-top:10px;background:#C9A6FF;color:#1D1B24}
+.viewer .vdoc .btn.secondary{background:rgba(255,255,255,.14);color:#fff}
+.viewer .vtop .vshare{margin-right:8px}
+
+.item .media.yt.music{aspect-ratio:1/1}
+.item .media .badge{position:absolute;left:8px;top:8px;background:rgba(43,38,56,.75);color:#fff;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:999px}
+.sharebar{display:none;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 14px;border-radius:14px;background:var(--violet-soft);color:var(--ink);font-size:.9rem}
+.sharebar.on{display:flex}
+.sharebar button{border:0;background:var(--violet);color:var(--violet-ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.85rem;white-space:nowrap}
+.viewer .vtop .vedit{margin-right:8px}
+
+#view-sanctuary .btn.drive{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--violet);color:var(--violet-ink);box-shadow:0 8px 22px rgba(123,63,228,.25)}
+#view-sanctuary .drive-status{text-align:center;margin-top:8px}
 </style>
 </head>
 <body>
@@ -432,14 +462,20 @@ body:has(#view-sanctuary.active){background:var(--violet-bg)}
       <div><h1>Sanctuary</h1><p class="lead">Quotes, recordings, videos and images from your path.</p></div>
       <button class="linkish" id="sanc-backup">Backup</button>
     </div>
+    <button class="btn drive" id="sanc-drive"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 4h8l5 9-4 7H7l-4-7z"/><path d="M8 4l4 7-4 9M16 4l-4 7 4 9M3 13h18"/></svg>Save to Google Drive</button>
+    <p class="hint drive-status" id="drive-status" style="display:none"></p>
+    <p class="hint" style="text-align:center;margin-top:6px">Opens the share sheet: pick <b>Drive</b>, then your Sanctuary folder. <button class="linkish" id="drive-setup">Direct upload setup</button></p>
+    <input type="file" id="cam-input" accept="image/*" capture="environment" hidden>
     <div class="addbar">
       <button type="button" data-add="quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h4v5c0 2-1 3.5-3 4M14 7h4v5c0 2-1 3.5-3 4"/></svg>Quote</button>
       <button type="button" data-add="video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>YouTube</button>
       <button type="button" data-add="audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Recording</button>
+      <button type="button" class="cam" data-add="camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Camera</button>
       <button type="button" data-add="image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>Image</button>
     </div>
     <div class="search"><input type="search" id="sanc-search" placeholder="Search your sanctuary…" aria-label="Search"></div>
     <div class="tagrow" id="sanc-tags"></div>
+    <div class="sharebar" id="sharebar"><span id="sharebar-text"></span><button type="button" id="share-sel">Share these</button></div>
     <div class="grid" id="sanc-grid"></div>
     <p class="sanc-empty" id="sanc-empty">Nothing here yet. Add a quote, a recording, a YouTube link or an image.</p>
     <p class="hint" style="text-align:center;margin-top:20px">Everything is kept on this phone. Backup saves it as one file you can keep in Drive; <button class="linkish" id="sanc-restore">Restore</button> loads it back.</p>
@@ -488,7 +524,7 @@ body:has(#view-sanctuary.active){background:var(--violet-bg)}
   </div>
 </div>
 <div class="viewer" id="viewer" role="dialog" aria-modal="true">
-  <div class="vtop"><button type="button" id="v-delete">Delete</button><button type="button" id="v-close">Close</button></div>
+  <div class="vtop"><button type="button" id="v-delete">Delete</button><span><button type="button" class="vedit" id="v-edit">Edit</button><button type="button" class="vshare" id="v-share">Share</button><button type="button" id="v-close">Close</button></span></div>
   <div class="vbody" id="v-body"></div>
   <div class="vtitle" id="v-title"></div>
 </div>
@@ -668,7 +704,9 @@ renderAffs();
 /* ================= SANCTUARY ================= */
 (function(){
 const DBN='stillness-sanctuary';
-function odb(){return new Promise((res,rej)=>{const r=indexedDB.open(DBN,1);r.onupgradeneeded=()=>{const st=r.result.createObjectStore('items',{keyPath:'id'});st.createIndex('created','created');};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+function odb(){return new Promise((res,rej)=>{const r=indexedDB.open(DBN,2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('items')){const st=d.createObjectStore('items',{keyPath:'id'});st.createIndex('created','created');}if(!d.objectStoreNames.contains('inbox'))d.createObjectStore('inbox',{keyPath:'id'});};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function inboxAll(){const d=await odb();return new Promise((res,rej)=>{const t=d.transaction('inbox').objectStore('inbox').getAll();t.onsuccess=()=>res(t.result);t.onerror=()=>rej(t.error);});}
+async function inboxDel(id){const d=await odb();return new Promise((res,rej)=>{const t=d.transaction('inbox','readwrite');t.objectStore('inbox').delete(id);t.oncomplete=res;t.onerror=()=>rej(t.error);});}
 async function tx(mode,fn){const d=await odb();return new Promise((res,rej)=>{const t=d.transaction('items',mode);const st=t.objectStore('items');const out=fn(st);t.oncomplete=()=>res(out&&out.result!==undefined?out.result:out);t.onerror=()=>rej(t.error);});}
 const getAll=()=>tx('readonly',st=>st.getAll());
 const put=it=>tx('readwrite',st=>st.put(it));
@@ -687,12 +725,27 @@ function render(){
   empty.style.display=list.length?'none':'';empty.textContent=items.length?'Nothing matches that search.':'Nothing here yet. Add a quote, a recording, a YouTube link or an image.';
   grid.innerHTML=list.map(i=>{let body='';
     if(i.type==='quote')body=`<div class="quote">${esc(i.text)}</div>`;
-    else if(i.type==='video')body=`<div class="media yt"><img src="https://img.youtube.com/vi/${ytId(i.url)}/hqdefault.jpg" alt="" loading="lazy"><div class="play"><span>${ICON.play}</span></div></div>${i.title?`<div class="title">${esc(i.title)}</div>`:''}`;
+    else if(i.type==='video'){const mu=/music\.youtube\.com/.test(i.url);body=`<div class="media yt${mu?' music':''}"><img src="https://img.youtube.com/vi/${ytId(i.url)}/hqdefault.jpg" alt="" loading="lazy">${mu?'<span class="badge">YT Music</span>':''}<div class="play"><span>${ICON.play}</span></div></div>${i.title?`<div class="title">${esc(i.title)}</div>`:''}`;}
     else if(i.type==='audio')body=`<div class="audio"><span class="disc">${ICON.play}</span><div><b>${esc(i.title||'Recording')}</b><div style="font-size:.8rem;color:var(--muted)">${i.dur?fmtDur(i.dur):'audio'}</div></div></div>`;
+    else if(i.type==='doc')body=`<div class="doc"><span class="ic">${i.fmt.toUpperCase()}</span><div><b>${esc(i.title||'Document')}</b><div style="font-size:.8rem;color:var(--muted)">${i.pages} page${i.pages===1?'':'s'}</div></div></div>`;
     else body=`<div class="media"><img src="${blobUrl(i)}" alt="" loading="lazy"></div>${i.title?`<div class="title">${esc(i.title)}</div>`:''}`;
     const d=new Date(i.created).toLocaleDateString(undefined,{day:'numeric',month:'short'});
     return `<div class="item" data-id="${i.id}" role="button" tabindex="0">${body}<div class="meta">${i.tag?`<span class="tg">${esc(i.tag)}</span>`:'<span></span>'}<span>${d}</span></div></div>`;}).join('');
+  visible=list;const sb=document.getElementById('sharebar');const on=(activeTag||q)&&list.length;sb.classList.toggle('on',!!on);
+  if(on)document.getElementById('sharebar-text').textContent=`${list.length} item${list.length===1?'':'s'}${activeTag?' tagged '+activeTag:''}${q?' matching “'+query.trim()+'”':''}`;
 }
+let visible=[];
+async function shareMany(list){
+  if(!navigator.share){alert('Sharing isn’t available in this browser.');return;}
+  const lines=[],files=[];
+  for(const i of list){if(i.type==='quote')lines.push('“'+i.text+'”'+(i.title?' — '+i.title:''));else if(i.type==='video')lines.push((i.title?i.title+'\n':'')+i.url);else{const f=itemFile(i);files.push(new File([f.blob],f.name,{type:f.blob.type||'application/octet-stream'}));}}
+  const data={title:'From my Sanctuary'};if(lines.length)data.text=lines.join('\n\n');
+  try{
+    if(files.length){if(navigator.canShare&&!navigator.canShare({files}))throw new Error('nofile');await navigator.share({...data,files});if(lines.length&&!confirm('Files sent. Also share the '+lines.length+' quote/link'+(lines.length===1?'':'s')+' as text?'))return;if(lines.length)await navigator.share({title:data.title,text:data.text});}
+    else await navigator.share(data);
+  }catch(e){if(e.name!=='AbortError')alert(e.message==='nofile'?'Too many or unsupported files to share at once. Try a narrower tag.':'Could not share.');}
+}
+document.getElementById('share-sel').addEventListener('click',()=>shareMany(visible));
 const fmtDur=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 tagrow.addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;activeTag=b.dataset.tag;render();});
 document.getElementById('sanc-search').addEventListener('input',e=>{query=e.target.value;render();});
@@ -701,15 +754,18 @@ document.getElementById('sanc-search').addEventListener('input',e=>{query=e.targ
 const sheet=document.getElementById('sheet'),sBody=document.getElementById('sheet-body'),sTitle=document.getElementById('sheet-title'),sSave=document.getElementById('sheet-save');
 let draft=null,recorder=null,recChunks=[],recTimer=null,recStart=0,recStream=null;
 const tagField=()=>`<label class="f">Tag <input type="text" id="f-tag" list="taglist" placeholder="Reiki, Mantra, Guru…"></label><datalist id="taglist">${tags().map(t=>`<option value="${esc(t)}">`).join('')}</datalist>`;
-function openSheet(type){
-  draft={type};sSave.disabled=false;
+function openSheet(type,pre){
+  pre=pre||{};draft={type,blob:pre.blob,mime:pre.mime,dur:pre.dur};sSave.disabled=false;
   const T={quote:'Add a quote',video:'Add a YouTube video',audio:'Add a recording',image:'Add an image'}[type];sTitle.textContent=T;
   if(type==='quote')sBody.innerHTML=`<label class="f">Quote<textarea id="f-text" placeholder="Write or paste the words…"></textarea></label><label class="f">Source or who said it (optional) <input type="text" id="f-title"></label>${tagField()}`;
   else if(type==='video')sBody.innerHTML=`<label class="f">YouTube link <input type="url" id="f-url" inputmode="url" placeholder="https://youtu.be/…"></label><div class="preview" id="f-prev"><div class="ph">Paste a link to see the video</div></div><label class="f">Title (optional) <input type="text" id="f-title"></label>${tagField()}`;
   else if(type==='audio')sBody.innerHTML=`<div class="rec"><button type="button" class="recbtn" id="f-rec" aria-label="Record">${ICON.mic}</button><div class="recinfo"><b id="f-rectime">Tap to record</b>or choose a file below</div></div><label class="f">Or upload an audio file <input type="file" id="f-file" accept="audio/*" style="margin-top:6px"></label><div class="preview" id="f-prev" style="display:none;padding:12px"><audio controls id="f-audio" style="width:100%"></audio></div><label class="f">Title <input type="text" id="f-title" placeholder="Morning mantra, Guru's talk…"></label>${tagField()}`;
   else sBody.innerHTML=`<label class="f">Choose an image or screenshot <input type="file" id="f-file" accept="image/*" style="margin-top:6px"></label><div class="preview" id="f-prev"><div class="ph">No image chosen</div></div><label class="f">Title (optional) <input type="text" id="f-title"></label>${tagField()}`;
   sheet.classList.add('on');document.body.style.overflow='hidden';
+  const setv=(id,v)=>{const el=document.getElementById(id);if(el&&v)el.value=v;};setv('f-text',pre.text);setv('f-title',pre.title);setv('f-url',pre.url);
+  if(pre.blob){const pv=document.getElementById('f-prev');if(type==='image')pv.innerHTML=`<img src="${URL.createObjectURL(pre.blob)}" alt="">`;else if(type==='audio'){pv.style.display='';document.getElementById('f-audio').src=URL.createObjectURL(pre.blob);}}
   const url=document.getElementById('f-url');if(url)url.addEventListener('input',()=>{const id=ytId(url.value);document.getElementById('f-prev').innerHTML=id?`<img src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="">`:'<div class="ph">That doesn’t look like a YouTube link</div>';});
+  if(url&&url.value)url.dispatchEvent(new Event('input'));
   const file=document.getElementById('f-file');if(file)file.addEventListener('change',()=>{const f=file.files[0];if(!f)return;draft.blob=f;draft.mime=f.type;if(!document.getElementById('f-title').value)document.getElementById('f-title').value=f.name.replace(/\.[^.]+$/,'');
     const pv=document.getElementById('f-prev');if(type==='image'){pv.innerHTML=`<img src="${URL.createObjectURL(f)}" alt="">`;}else{pv.style.display='';const a=document.getElementById('f-audio');a.src=URL.createObjectURL(f);a.onloadedmetadata=()=>draft.dur=a.duration;}});
   const rec=document.getElementById('f-rec');if(rec)rec.addEventListener('click',toggleRec);
@@ -727,7 +783,7 @@ async function toggleRec(){
   recorder.start();recStart=Date.now();btn.classList.add('live');tm.textContent='0:00';
   recTimer=setInterval(()=>{tm.textContent=fmtDur((Date.now()-recStart)/1000)+' · tap to stop';},500);
 }
-function closeSheet(){if(recorder&&recorder.state==='recording')recorder.stop();sheet.classList.remove('on');document.body.style.overflow='';draft=null;}
+let closeSheet=function(){if(recorder&&recorder.state==='recording')recorder.stop();sheet.classList.remove('on');document.body.style.overflow='';draft=null;};
 document.getElementById('sheet-cancel').addEventListener('click',closeSheet);
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet();});
 sSave.addEventListener('click',async()=>{
@@ -739,7 +795,86 @@ sSave.addEventListener('click',async()=>{
   sSave.disabled=true;try{await put(it);}catch(e){alert('Could not save on this phone. Storage may be full.');sSave.disabled=false;return;}
   closeSheet();await load();
 });
-document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>openSheet(b.dataset.add)));
+document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>b.dataset.add==='camera'?openCamera():openSheet(b.dataset.add)));
+
+/* ---- camera: snap one or many, save as images, PDF or EPUB ---- */
+const camInput=document.getElementById('cam-input');let shots=[],camMode='png',camWaiting=false;
+function openCamera(){
+  draft=null;shots=[];camMode='png';sTitle.textContent='Camera';
+  sBody.innerHTML=`<p class="lead">Take one photo, or several pages, then choose how to keep them.</p>
+    <div class="shots" id="shots"></div>
+    <div class="saveas" id="saveas">
+      <button type="button" data-mode="png" aria-pressed="true">Images<small>one per photo</small></button>
+      <button type="button" data-mode="pdf" aria-pressed="false">PDF<small>all pages in one</small></button>
+      <button type="button" data-mode="epub" aria-pressed="false">EPUB<small>as an e-book</small></button>
+    </div>
+    <label class="f">Title <input type="text" id="f-title" placeholder="Guru’s notes, page from the book…"></label>${tagField()}`;
+  sSave.disabled=true;sSave.textContent='Save';sheet.classList.add('on');document.body.style.overflow='hidden';
+  renderShots();
+  document.getElementById('saveas').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;camMode=b.dataset.mode;document.querySelectorAll('#saveas button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+  sSave.onclick=saveShots;
+  snap();
+}
+function snap(){camWaiting=true;camInput.value='';camInput.click();}
+camInput.addEventListener('change',async()=>{camWaiting=false;const f=camInput.files[0];if(!f)return;shots.push(await toJpeg(f));renderShots();});
+function renderShots(){const el=document.getElementById('shots');if(!el)return;
+  el.innerHTML=shots.map(b=>`<img src="${URL.createObjectURL(b)}" alt="">`).join('')+`<button type="button" class="more" id="snap-more" aria-label="Take another photo">+</button>`+(shots.length?'':'<span class="emptyhint">Tap + to open the camera</span>');
+  document.getElementById('snap-more').addEventListener('click',snap);sSave.disabled=!shots.length;}
+function toJpeg(file,max=1600){return new Promise(res=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{b.w=c.width;b.h=c.height;res(b);},'image/jpeg',0.85);URL.revokeObjectURL(img.src);};img.src=URL.createObjectURL(file);});}
+async function saveShots(){
+  if(!shots.length)return;const g=id=>document.getElementById(id)?.value.trim()||'';const title=g('f-title'),tag=g('f-tag');
+  sSave.disabled=true;const mk=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  try{
+    if(camMode==='png'){for(const b of shots)await put({id:mk(),type:'image',created:Date.now(),tag,title,blob:b,mime:'image/jpeg'});}
+    else{const blob=camMode==='pdf'?await makePdf(shots):await makeEpub(shots,title||'Sanctuary pages');
+      await put({id:mk(),type:'doc',fmt:camMode,pages:shots.length,created:Date.now(),tag,title:title||(camMode==='pdf'?'Scanned pages':'Sanctuary pages'),blob,mime:blob.type});}
+  }catch(e){alert('Could not save: '+e.message);sSave.disabled=false;return;}
+  sSave.onclick=null;closeSheet();await load();
+}
+/* minimal PDF writer: one JPEG per page */
+async function makePdf(imgs){
+  const enc=new TextEncoder();const parts=[];let pos=0;const offs=[];
+  const push=x=>{const u=typeof x==='string'?enc.encode(x):x;parts.push(u);pos+=u.length;};
+  push('%PDF-1.4\n%âãÏÓ\n');
+  const n=imgs.length;const objs=3+n*3; // catalog, pages, (page,img,content)*n ... info
+  const pageIds=[];for(let i=0;i<n;i++)pageIds.push(3+i*3);
+  const add=(id,body)=>{offs[id]=pos;push(`${id} 0 obj\n`);if(typeof body==='string')push(body);else{push(body.head);push(body.data);push('\nendstream');}push('\nendobj\n');};
+  add(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  add(2,`<< /Type /Pages /Kids [${pageIds.map(p=>p+' 0 R').join(' ')}] /Count ${n} >>`);
+  for(let i=0;i<n;i++){const b=imgs[i];const data=new Uint8Array(await b.arrayBuffer());const pid=3+i*3,iid=pid+1,cid=pid+2;
+    const W=b.w*0.5,H=b.h*0.5; // 72dpi-ish scale: 1600px ≈ 800pt ≈ 11in
+    add(pid,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W.toFixed(2)} ${H.toFixed(2)}] /Resources << /XObject << /Im${i} ${iid} 0 R >> >> /Contents ${cid} 0 R >>`);
+    add(iid,{head:`<< /Type /XObject /Subtype /Image /Width ${b.w} /Height ${b.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${data.length} >>\nstream\n`,data});
+    const cs=`q ${W.toFixed(2)} 0 0 ${H.toFixed(2)} 0 0 cm /Im${i} Do Q`;add(cid,{head:`<< /Length ${cs.length} >>\nstream\n`,data:enc.encode(cs)});}
+  const xref=pos;const total=3+n*3;let x=`xref\n0 ${total}\n0000000000 65535 f \n`;for(let i=1;i<total;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+  push(x+`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+/* minimal ZIP (stored) + EPUB3 */
+const CRC=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[i]=c;}return d=>{let c=~0;for(let i=0;i<d.length;i++)c=t[(c^d[i])&255]^(c>>>8);return(~c)>>>0;};})();
+function zipStore(files){ // [{name,data:Uint8Array}]
+  const enc=new TextEncoder();const parts=[];let off=0;const cd=[];
+  const le=(n,b)=>{const a=new Uint8Array(b);for(let i=0;i<b;i++)a[i]=(n>>>(8*i))&255;return a;};
+  for(const f of files){const nm=enc.encode(f.name),crc=CRC(f.data);
+    const h=[le(0x04034b50,4),le(20,2),le(0,2),le(0,2),le(0,2),le(0x21,2),le(crc,4),le(f.data.length,4),le(f.data.length,4),le(nm.length,2),le(0,2),nm];
+    cd.push({nm,crc,len:f.data.length,off});parts.push(...h,f.data);off+=h.reduce((a,b)=>a+b.length,0)+f.data.length;}
+  const cdStart=off;let cdLen=0;
+  for(const c of cd){const h=[le(0x02014b50,4),le(20,2),le(20,2),le(0,2),le(0,2),le(0,2),le(0x21,2),le(c.crc,4),le(c.len,4),le(c.len,4),le(c.nm.length,2),le(0,2),le(0,2),le(0,2),le(0,2),le(0,4),le(c.off,4),c.nm];parts.push(...h);cdLen+=h.reduce((a,b)=>a+b.length,0);}
+  parts.push(le(0x06054b50,4),le(0,2),le(0,2),le(cd.length,2),le(cd.length,2),le(cdLen,4),le(cdStart,4),le(0,2));
+  return parts;
+}
+async function makeEpub(imgs,title){
+  const enc=new TextEncoder();const t=esc(title);const uid='urn:uuid:'+([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+  const files=[{name:'mimetype',data:enc.encode('application/epub+zip')},
+    {name:'META-INF/container.xml',data:enc.encode('<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>')}];
+  let manifest='',spine='',navli='';
+  for(let i=0;i<imgs.length;i++){const n=i+1;files.push({name:`OEBPS/img${n}.jpg`,data:new Uint8Array(await imgs[i].arrayBuffer())});
+    files.push({name:`OEBPS/page${n}.xhtml`,data:enc.encode(`<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>${t} – ${n}</title><style>body{margin:0;text-align:center}img{max-width:100%;height:auto}</style></head><body><img src="img${n}.jpg" alt="Page ${n}"/></body></html>`)});
+    manifest+=`<item id="p${n}" href="page${n}.xhtml" media-type="application/xhtml+xml"/><item id="i${n}" href="img${n}.jpg" media-type="image/jpeg"${n===1?' properties="cover-image"':''}/>`;spine+=`<itemref idref="p${n}"/>`;navli+=`<li><a href="page${n}.xhtml">Page ${n}</a></li>`;}
+  files.push({name:'OEBPS/nav.xhtml',data:enc.encode(`<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>${t}</title></head><body><nav epub:type="toc"><h1>${t}</h1><ol>${navli}</ol></nav></body></html>`)});
+  files.push({name:'OEBPS/content.opf',data:enc.encode(`<?xml version="1.0" encoding="utf-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="uid">${uid}</dc:identifier><dc:title>${t}</dc:title><dc:language>en</dc:language><meta property="dcterms:modified">${new Date().toISOString().replace(/\.\d+Z/,'Z')}</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>${manifest}</manifest><spine>${spine}</spine></package>`)});
+  return new Blob(zipStore(files),{type:'application/epub+zip'});
+}
 
 /* ---- viewer ---- */
 const viewer=document.getElementById('viewer'),vBody=document.getElementById('v-body'),vTitle=document.getElementById('v-title');let current=null;
@@ -749,13 +884,32 @@ function openItem(i){if(!i)return;current=i;
   if(i.type==='quote')vBody.innerHTML=`<div class="vquote">“${esc(i.text)}”</div>`;
   else if(i.type==='video')vBody.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${ytId(i.url)}?autoplay=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   else if(i.type==='audio')vBody.innerHTML=`<div class="vaudio"><div class="disc" id="v-disc"></div><audio controls autoplay id="v-audio" src="${blobUrl(i)}"></audio></div>`;
+  else if(i.type==='doc')vBody.innerHTML=`<div class="vdoc"><div class="big">${i.fmt.toUpperCase()}</div><div style="color:rgba(255,255,255,.8)">${i.pages} page${i.pages===1?'':'s'}</div><button class="btn" id="v-open">Open</button><button class="btn secondary" id="v-dl">Download</button></div>`;
   else vBody.innerHTML=`<img src="${blobUrl(i)}" alt="">`;
   vTitle.textContent=[i.title,i.tag].filter(Boolean).join(' · ');
   viewer.classList.add('on');document.body.style.overflow='hidden';
+  const op=document.getElementById('v-open');if(op){op.onclick=()=>window.open(blobUrl(i),'_blank');document.getElementById('v-dl').onclick=()=>{const a=document.createElement('a');a.href=blobUrl(i);a.download=docName(i);document.body.appendChild(a);a.click();a.remove();};}
   const a=document.getElementById('v-audio');if(a){const d=document.getElementById('v-disc');a.onplay=()=>d.classList.add('spin');a.onpause=()=>d.classList.remove('spin');}
 }
 function closeViewer(){viewer.classList.remove('on');document.body.style.overflow='';vBody.innerHTML='';current=null;}
 document.getElementById('v-close').addEventListener('click',closeViewer);
+const docName=i=>safe(i.title||'Document')+'.'+(i.fmt||'bin');
+async function shareItem(i){
+  if(!navigator.share){alert('Sharing isn’t available in this browser.');return;}
+  try{
+    if(i.type==='quote')await navigator.share({title:i.title||'Quote',text:i.text+(i.title?'\n— '+i.title:'')});
+    else if(i.type==='video')await navigator.share({title:i.title||'Video',url:i.url});
+    else{const f=itemFile(i);const file=new File([f.blob],f.name,{type:f.blob.type});
+      if(navigator.canShare&&!navigator.canShare({files:[file]}))throw new Error('nofile');await navigator.share({files:[file],title:i.title||''});}
+  }catch(e){if(e.name!=='AbortError')alert(e.message==='nofile'?'This file type can’t be shared from here. Use Download instead.':'Could not share.');}
+}
+document.getElementById('v-share').addEventListener('click',()=>current&&shareItem(current));
+document.getElementById('v-edit').addEventListener('click',()=>{if(!current)return;const i=current;closeViewer();
+  draft=null;sTitle.textContent='Edit';
+  sBody.innerHTML=`${i.type==='quote'?`<label class="f">Quote<textarea id="e-text">${esc(i.text)}</textarea></label>`:''}<label class="f">${i.type==='quote'?'Source':'Title'} <input type="text" id="e-title" value="${esc(i.title||'')}"></label>${tagField().replace('id="f-tag"','id="f-tag" value="'+esc(i.tag||'')+'"')}`;
+  sSave.disabled=false;sSave.textContent='Save changes';sheet.classList.add('on');document.body.style.overflow='hidden';
+  sSave.onclick=async()=>{const g=id=>document.getElementById(id)?.value.trim()||'';if(i.type==='quote'){const t=g('e-text');if(!t)return;i.text=t;}i.title=g('e-title');i.tag=g('f-tag');await put(i);sSave.onclick=null;sSave.textContent='Save';closeSheet();await load();};
+});
 document.getElementById('v-delete').addEventListener('click',async()=>{if(!current)return;if(!confirm('Delete this from your sanctuary?'))return;await del(current.id);closeViewer();await load();});
 
 /* ---- backup / restore ---- */
@@ -775,6 +929,98 @@ document.getElementById('sanc-restore-file').addEventListener('change',async e=>
     await load();alert(n?`Restored ${n} item${n===1?'':'s'}.`:'Everything in that backup is already here.');
   }catch(err){alert('That file isn’t a Sanctuary backup.');}
 });
+
+/* ---- items shared from other apps (WhatsApp etc.) ---- */
+let onSheetClosed=null;
+const _closeSheet=closeSheet;closeSheet=function(){_closeSheet();const f=onSheetClosed;onSheetClosed=null;if(f)setTimeout(f,250);};
+async function processInbox(){
+  const q=await inboxAll();if(!q.length)return;
+  document.querySelector('.tabs button[data-view="sanctuary"]').click();
+  const next=async()=>{const e=q.shift();if(!e)return;await inboxDel(e.id);
+    const txt=[e.text,e.url].filter(Boolean).join(' ');const yt=(txt.match(/https?:\/\/\S+/g)||[]).find(u=>ytId(u));
+    let type,pre;
+    if(e.blob&&e.mime.startsWith('image/')){type='image';pre={blob:e.blob,mime:e.mime,title:e.title||''};}
+    else if(e.blob&&e.mime.startsWith('audio/')){type='audio';pre={blob:e.blob,mime:e.mime,title:e.title||(e.name||'').replace(/\.[^.]+$/,'')};}
+    else if(yt){type='video';pre={url:yt,title:(e.title||e.text||'').replace(yt,'').trim().slice(0,80)};}
+    else {type='quote';pre={text:(e.text||e.url||'').trim(),title:e.title||''};}
+    onSheetClosed=next;openSheet(type,pre);};
+  next();
+}
+window.addEventListener('load',()=>{if(location.search.includes('shared=1'))history.replaceState(null,'',location.pathname);processInbox();});
+window.addEventListener('focus',processInbox);
+
+/* ---- Google Drive: one-click save to a “Sanctuary” folder ---- */
+const DRIVE_SCOPE='https://www.googleapis.com/auth/drive.file';
+let gToken=null;
+function driveClientId(){return LS('driveClientId')||'';}
+function loadGIS(){return new Promise((res,rej)=>{if(window.google?.accounts?.oauth2)return res();const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.onload=res;sc.onerror=()=>rej(new Error('offline'));document.head.appendChild(sc);});}
+function getToken(){return new Promise((res,rej)=>{const tc=google.accounts.oauth2.initTokenClient({client_id:driveClientId(),scope:DRIVE_SCOPE,callback:r=>r&&r.access_token?res(r.access_token):rej(new Error('denied'))});tc.requestAccessToken({prompt:gToken?'':'consent'});});}
+async function gfetch(url,opt={}){const r=await fetch(url,{...opt,headers:{Authorization:'Bearer '+gToken,...(opt.headers||{})}});if(r.status===401){gToken=null;throw new Error('expired');}if(!r.ok)throw new Error('drive '+r.status);return r.json();}
+async function driveFolder(){
+  const q=encodeURIComponent("name='Sanctuary' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+  const j=await gfetch('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id)');
+  if(j.files?.length)return j.files[0].id;
+  const c=await gfetch('https://www.googleapis.com/drive/v3/files',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Sanctuary',mimeType:'application/vnd.google-apps.folder'})});
+  return c.id;
+}
+async function driveUpload(meta,blob,existingId){
+  const fd=new FormData();fd.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));fd.append('file',blob);
+  const url=existingId?`https://www.googleapis.com/upload/drive/v3/files/${existingId}?uploadType=multipart`:'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
+  return gfetch(url,{method:existingId?'PATCH':'POST',body:fd});
+}
+const safe=n=>(n||'').replace(/[\\/:*?"<>|]+/g,' ').trim().slice(0,80);
+function itemFile(i){
+  const stamp=new Date(i.created).toISOString().slice(0,10);
+  if(i.type==='quote'){const t=i.text.slice(0,50).replace(/\s+/g,' ');return{name:safe(`Quote – ${t}`)+'.txt',blob:new Blob([i.text+(i.title?'\n\n— '+i.title:'')+(i.tag?'\n\nTag: '+i.tag:'')+'\n'+stamp],{type:'text/plain'})};}
+  if(i.type==='video')return{name:safe(`Video – ${i.title||ytId(i.url)}`)+'.txt',blob:new Blob([(i.title?i.title+'\n':'')+i.url+(i.tag?'\n\nTag: '+i.tag:'')+'\n'+stamp],{type:'text/plain'})};
+  if(i.type==='doc')return{name:docName(i),blob:i.blob};
+  const ext=(i.blob.type.split('/')[1]||'bin').replace('mpeg','mp3').replace('jpeg','jpg').split(';')[0];
+  return{name:safe(`${i.type==='audio'?'Recording':'Image'} – ${i.title||stamp}`)+'.'+ext,blob:i.blob};
+}
+const driveBtn=document.getElementById('sanc-drive'),driveStatus=document.getElementById('drive-status');
+function dstat(t){driveStatus.textContent=t;driveStatus.style.display=t?'':'none';}
+async function sendViaShare(){
+  if(!items.length){dstat('Nothing to save yet.');return;}
+  if(!navigator.share||!navigator.canShare){dstat('Sharing isn’t available here. Use Backup instead.');return;}
+  dstat('Preparing files…');
+  const todo=items.filter(i=>!i.sharedAt);const files=[];
+  for(const i of todo){const f=itemFile(i);files.push(new File([f.blob],f.name,{type:f.blob.type||'application/octet-stream'}));}
+  const out=[];for(const i of items){const o={...i};if(i.blob){o.data=await b64(i.blob);o.mime=i.blob.type;delete o.blob;}out.push(o);}
+  files.push(new File([JSON.stringify({app:'stillness-sanctuary',version:1,exported:new Date().toISOString(),items:out})],'sanctuary-backup.json',{type:'application/json'}));
+  if(!navigator.canShare({files})){dstat('Too many files to send at once. Use Backup instead.');return;}
+  try{await navigator.share({files,title:'Sanctuary'});for(const i of todo){i.sharedAt=Date.now();await put(i);}LS('driveLast',Date.now());dstat(`Sent ${todo.length} new item${todo.length===1?'':'s'} and the backup. In Drive, choose the Sanctuary folder.`);}
+  catch(e){dstat(e.name==='AbortError'?'':'Could not share.');}
+}
+async function saveToDrive(){
+  if(!driveClientId()){await sendViaShare();return;}
+  if(!items.length){dstat('Nothing to save yet.');return;}
+  driveBtn.disabled=true;
+  try{
+    dstat('Connecting to Google Drive…');await loadGIS();if(!gToken)gToken=await getToken();
+    const folder=await driveFolder();let n=0,done=0;const todo=items.filter(i=>!i.driveId);
+    for(const i of todo){dstat(`Saving ${++done} of ${todo.length}…`);const f=itemFile(i);const r=await driveUpload({name:f.name,parents:[folder]},f.blob);i.driveId=r.id;await put(i);n++;}
+    dstat('Saving backup file…');
+    const out=[];for(const i of items){const o={...i};if(i.blob){o.data=await b64(i.blob);o.mime=i.blob.type;delete o.blob;}out.push(o);}
+    const bk=new Blob([JSON.stringify({app:'stillness-sanctuary',version:1,exported:new Date().toISOString(),items:out})],{type:'application/json'});
+    const q=encodeURIComponent(`name='sanctuary-backup.json' and '${folder}' in parents and trashed=false`);
+    const ex=await gfetch('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id)');
+    await driveUpload(ex.files?.length?{name:'sanctuary-backup.json'}:{name:'sanctuary-backup.json',parents:[folder]},bk,ex.files?.[0]?.id);
+    LS('driveLast',Date.now());dstat(n?`Saved ${n} new item${n===1?'':'s'} to Drive › Sanctuary.`:'Drive › Sanctuary is up to date.');
+  }catch(e){dstat(e.message==='offline'?'No connection. Try again when online.':e.message==='denied'?'Google sign-in was cancelled.':e.message==='expired'?'Signed out of Google. Tap again to reconnect.':'Could not save to Drive ('+e.message+').');}
+  driveBtn.disabled=false;
+}
+driveBtn.addEventListener('click',saveToDrive);
+document.getElementById('drive-setup').addEventListener('click',openDriveSetup);
+function openDriveSetup(){
+  draft=null;sTitle.textContent='Connect Google Drive';
+  sBody.innerHTML=`<p class="lead">Optional. Paste the Google OAuth client ID for this app (from Google Cloud Console → Credentials). After this, “Save to Drive” uploads everything to a <b>Sanctuary</b> folder in your Drive in one tap.</p>
+    <label class="f">Client ID <input type="text" id="f-cid" placeholder="…apps.googleusercontent.com" value="${esc(driveClientId())}"></label>`;
+  sSave.disabled=false;sSave.textContent='Save & connect';sheet.classList.add('on');document.body.style.overflow='hidden';
+  sSave.onclick=()=>{const v=document.getElementById('f-cid').value.trim();if(!v)return;LS('driveClientId',v);sSave.onclick=null;sSave.textContent='Save';closeSheet();saveToDrive();};
+}
+document.getElementById('sheet-cancel').addEventListener('click',()=>{sSave.onclick=null;sSave.textContent='Save';});
+(function(){const t=LS('driveLast');if(t)dstat('Last saved to Drive '+new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'})+'.');})();
+
 load();
 })();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
