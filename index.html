@@ -47,7 +47,7 @@ button:focus-visible,input:focus-visible,label:focus-visible{outline:3px solid v
 .app{max-width:560px;margin:0 auto;padding:20px 20px 110px}
 .view{display:none}.view.active{display:block}
 .tabs{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);display:flex;gap:10px;justify-content:center;z-index:20}
-.tabs button{flex:1;max-width:220px;border:0;border-radius:14px;padding:12px;background:transparent;color:var(--muted);font-weight:700;font-size:1rem}
+.tabs button{flex:1;max-width:180px;border:0;border-radius:14px;padding:12px;background:transparent;color:var(--muted);font-weight:700;font-size:1rem}
 .tabs button[aria-selected="true"]{background:var(--soft);color:var(--ink)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:16px}
 .lead{color:var(--muted);margin-top:6px}
@@ -210,6 +210,94 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:8px 0 14px}
 #session .arrive .ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-variant-numeric:tabular-nums}
 #session .arrive .skip{margin-top:22px;border:0;background:transparent;color:#2B2638;opacity:.7;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 
+
+/* ---------- Sanctuary ---------- */
+.sanc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.sanc-head .lead{margin-top:4px}
+.addbar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.addbar button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:12px 6px;font-weight:700;font-size:.85rem;display:flex;flex-direction:column;align-items:center;gap:6px}
+.addbar button svg{width:22px;height:22px}
+.addbar button:active{background:var(--soft)}
+.search{display:flex;gap:8px;margin-top:14px}
+.search input{flex:1;font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px}
+.tagrow{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.tagrow::-webkit-scrollbar{display:none}
+.tagrow button{flex-shrink:0;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.85rem}
+.tagrow button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.sanc-empty{text-align:center;color:var(--muted);padding:48px 20px;font-style:italic}
+.grid{columns:2;column-gap:12px;margin-top:12px}
+.item{break-inside:avoid;margin-bottom:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer}
+.item .media{position:relative;background:var(--soft);display:block;min-height:96px}
+.item .media.yt{aspect-ratio:16/10}.item .media.yt img{width:100%;height:100%;object-fit:cover}
+.item .media img{width:100%;display:block}
+.item .media .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.item .media .play span{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;color:#2B2638}
+.item .quote{font-family:"Fraunces",serif;font-size:1.05rem;line-height:1.4;padding:14px 14px 4px;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.item .audio{display:flex;align-items:center;gap:10px;padding:14px 14px 4px}
+.item .audio .disc{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.item .audio .disc svg{width:20px;height:20px}
+.item .meta{padding:8px 14px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.8rem;color:var(--muted)}
+.item .meta .tg{background:var(--soft);color:var(--ink);border-radius:999px;padding:2px 9px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.item .title{padding:10px 14px 0;font-weight:700;font-size:.92rem;word-break:break-word}
+/* sheet (add / view) */
+.sheet{position:fixed;inset:0;z-index:72;display:none;background:rgba(20,17,28,.55);align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .panel{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--surface);border-radius:24px 24px 0 0;padding:14px 20px calc(24px + env(safe-area-inset-bottom,0px));animation:sheetUp .3s ease both}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px}
+.sheet h2{font-size:1.35rem}
+.sheet label.f{display:block;margin-top:14px;font-weight:700;font-size:.9rem;color:var(--muted)}
+.sheet input[type=text],.sheet input[type=url],.sheet textarea{width:100%;font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 14px;margin-top:6px}
+.sheet textarea{min-height:110px;resize:vertical;font-family:"Fraunces",serif;font-size:1.1rem}
+.sheet .row{margin-top:18px}
+.sheet .row .btn{width:auto;flex:1}
+.sheet .preview{margin-top:12px;border-radius:14px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.sheet .preview img{width:100%;display:block}
+.sheet .preview .ph{padding:40px;text-align:center;color:var(--muted)}
+.rec{display:flex;align-items:center;gap:14px;margin-top:10px;padding:14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.rec .recbtn{width:56px;height:56px;border-radius:50%;border:0;background:var(--bad);color:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.rec .recbtn.live{animation:recpulse 1.2s infinite}
+@keyframes recpulse{0%,100%{box-shadow:0 0 0 0 rgba(180,73,78,.5)}50%{box-shadow:0 0 0 12px rgba(180,73,78,0)}}
+.rec .recinfo{flex:1;color:var(--muted);font-size:.9rem}
+.rec .recinfo b{display:block;color:var(--ink);font-variant-numeric:tabular-nums;font-size:1.1rem}
+/* viewer */
+.viewer{position:fixed;inset:0;z-index:74;display:none;background:#14111c;color:#fff;flex-direction:column}
+.viewer.on{display:flex}
+.viewer .vtop{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 10px}
+.viewer .vtop button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700}
+.viewer .vbody{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:0 0 env(safe-area-inset-bottom,0px)}
+.viewer .vbody img{max-width:100%;max-height:100%;object-fit:contain}
+.viewer .vbody iframe{width:100%;aspect-ratio:16/9;border:0;max-height:100%}
+.viewer .vquote{padding:32px 28px;font-family:"Fraunces",serif;font-size:1.7rem;line-height:1.4;font-weight:300;text-align:center;max-width:560px}
+.viewer .vaudio{width:100%;max-width:420px;padding:0 28px;text-align:center}
+.viewer .vaudio .disc{width:150px;height:150px;border-radius:50%;margin:0 auto 22px;background:radial-gradient(circle at 40% 35%,#F3ECFF,#9A8BC4 70%,#5B4B7A);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.viewer .vaudio .disc.spin{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.viewer .vaudio audio{width:100%}
+.viewer .vtitle{color:rgba(255,255,255,.75);font-size:.9rem;text-align:center;padding:8px 20px 14px}
+
+/* Sanctuary — violet identity */
+:root{--violet:#7B3FE4;--violet-ink:#FFFFFF;--violet-soft:#EDE3FF;--violet-bg:#F4EEFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--violet:#C9A6FF;--violet-ink:#1D1B24;--violet-soft:#3A2D5C;--violet-bg:#211B30}}
+:root[data-theme="dark"]{--violet:#C9A6FF;--violet-ink:#1D1B24;--violet-soft:#3A2D5C;--violet-bg:#211B30}
+body:has(#view-sanctuary.active){background:var(--violet-bg)}
+#view-sanctuary h1{color:var(--violet)}
+#view-sanctuary .linkish{color:var(--violet)}
+#view-sanctuary .addbar button{border-color:var(--violet-soft);color:var(--violet)}
+#view-sanctuary .addbar button:active{background:var(--violet-soft)}
+#view-sanctuary .search input:focus{outline:3px solid var(--violet);outline-offset:0;border-color:transparent}
+#view-sanctuary .tagrow button[aria-pressed="true"]{background:var(--violet);color:var(--violet-ink)}
+#view-sanctuary .item{border-color:var(--violet-soft)}
+#view-sanctuary .item .media{background:var(--violet-soft)}
+#view-sanctuary .item .meta .tg{background:var(--violet-soft);color:var(--violet)}
+#view-sanctuary .item .audio .disc{background:var(--violet);color:var(--violet-ink)}
+#view-sanctuary .item .media .play span{color:var(--violet)}
+.tabs button[data-view="sanctuary"][aria-selected="true"]{background:var(--violet-soft);color:var(--violet)}
+#sheet .btn:not(.secondary){background:var(--violet);color:var(--violet-ink)}
+#sheet .panel{border-top:4px solid var(--violet)}
+#sheet textarea:focus,#sheet input:focus{outline:3px solid var(--violet);outline-offset:0}
+.viewer .vaudio .disc{background:radial-gradient(circle at 40% 35%,#F3E9FF,#B98CFF 60%,#5A2BB5)}
+.viewer .vtop button{background:rgba(201,166,255,.22)}
 </style>
 </head>
 <body>
@@ -221,7 +309,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:8px 0 14px}
       <img class="portrait" src="portrait.jpg" alt="" width="84" height="84">
       <div>
         <h1>Reiki healing</h1>
-        <p class="lead">33 points a day. Log how many you completed and watch your practice grow.</p>
+        <p class="lead">Play the bells, follow the points, and close with gratitude.</p>
       </div>
     </header>
 
@@ -252,35 +340,8 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:8px 0 14px}
       <audio id="bells-audio" src="bells_9mins.mp3" preload="metadata" loop></audio>
     </div>
 
-    <div class="card">
-      <div class="row between">
-        <h2>Points done</h2>
-        <div class="datepick"><label for="log-date">for</label><input type="date" id="log-date"></div>
-      </div>
-      <div class="today">
-        <button class="stepper" id="minus" aria-label="One less">−</button>
-        <div class="num" id="today-num">0</div>
-        <div class="of">of 33</div>
-        <button class="stepper" id="plus" aria-label="One more">+</button>
-      </div>
-      <input type="range" id="today-range" min="0" max="33" value="0" aria-label="Points completed">
-      <button class="btn" id="save-day">Save this day</button>
-      <div class="msg" id="msg" role="status"></div>
     </div>
 
-    <div class="card">
-      <h2>How you’re doing</h2>
-      <div class="stats" id="stats"></div>
-      <div class="chartwrap" id="chart"></div>
-    </div>
-
-    <div class="card">
-      <h2>Recent days</h2>
-      <ul class="history" id="history"></ul>
-    </div>
-    </div>
-
-    <!-- Page 2: body points -->
     <div class="rpage" id="rpage-points">
       <div class="pagehead">
         <h2>The 33 body points</h2>
@@ -364,11 +425,32 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:8px 0 14px}
       <p class="hint">Runs until you tap End. Keep the phone unlocked so the colours and sound continue.</p>
     </div>
   </section>
+
+  <!-- SANCTUARY -->
+  <section class="view" id="view-sanctuary" role="tabpanel">
+    <div class="sanc-head">
+      <div><h1>Sanctuary</h1><p class="lead">Quotes, recordings, videos and images from your path.</p></div>
+      <button class="linkish" id="sanc-backup">Backup</button>
+    </div>
+    <div class="addbar">
+      <button type="button" data-add="quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h4v5c0 2-1 3.5-3 4M14 7h4v5c0 2-1 3.5-3 4"/></svg>Quote</button>
+      <button type="button" data-add="video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>YouTube</button>
+      <button type="button" data-add="audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Recording</button>
+      <button type="button" data-add="image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>Image</button>
+    </div>
+    <div class="search"><input type="search" id="sanc-search" placeholder="Search your sanctuary…" aria-label="Search"></div>
+    <div class="tagrow" id="sanc-tags"></div>
+    <div class="grid" id="sanc-grid"></div>
+    <p class="sanc-empty" id="sanc-empty">Nothing here yet. Add a quote, a recording, a YouTube link or an image.</p>
+    <p class="hint" style="text-align:center;margin-top:20px">Everything is kept on this phone. Backup saves it as one file you can keep in Drive; <button class="linkish" id="sanc-restore">Restore</button> loads it back.</p>
+    <input type="file" id="sanc-restore-file" accept=".json,application/json" hidden>
+  </section>
 </div>
 
 <nav class="tabs" role="tablist" aria-label="Sections">
   <button role="tab" aria-selected="true" data-view="reiki">Reiki</button>
   <button role="tab" aria-selected="false" data-view="breathe">Breathe</button>
+  <button role="tab" aria-selected="false" data-view="sanctuary">Sanctuary</button>
 </nav>
 
 <div id="session" aria-live="polite">
@@ -396,6 +478,19 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:8px 0 14px}
     </svg>
     <div class="tag" id="balloon-text">Thank you Reiki, Divine will be done.</div>
   </div>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="panel">
+    <div class="grab"></div>
+    <h2 id="sheet-title">Add</h2>
+    <div id="sheet-body"></div>
+    <div class="row"><button class="btn" id="sheet-save">Save</button><button class="btn secondary" id="sheet-cancel">Cancel</button></div>
+  </div>
+</div>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true">
+  <div class="vtop"><button type="button" id="v-delete">Delete</button><button type="button" id="v-close">Close</button></div>
+  <div class="vbody" id="v-body"></div>
+  <div class="vtitle" id="v-title"></div>
 </div>
 <canvas id="confetti"></canvas>
 
@@ -502,74 +597,8 @@ document.getElementById('start-breathe').addEventListener('click',startBreathing
 document.getElementById('end-breathe').addEventListener('click',stopBreathing);
 
 /* ================= REIKI ================= */
-const GOAL=33,HALF=Math.ceil(GOAL/2);
+const GOAL=33;
 const todayKey=d=>{const x=d||new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
-const logDate=document.getElementById('log-date'),numEl=document.getElementById('today-num'),range=document.getElementById('today-range'),msg=document.getElementById('msg');
-let log=LS('reiki')||{};          // {YYYY-MM-DD: points}
-logDate.value=todayKey();logDate.max=todayKey();
-function setVal(v){v=Math.max(0,Math.min(GOAL,v|0));numEl.textContent=v;range.value=v;}
-function loadDay(){setVal(log[logDate.value]||0);msg.className='msg';}
-logDate.addEventListener('change',loadDay);
-range.addEventListener('input',()=>setVal(+range.value));
-document.getElementById('plus').addEventListener('click',()=>setVal(+range.value+1));
-document.getElementById('minus').addEventListener('click',()=>setVal(+range.value-1));
-
-/* optional cloud copy (claude db), falls back to this device only */
-let cloudDoc=null;
-(async()=>{try{
-  if(!window.claude?.use)return;
-  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
-  if(!db||!user)return;const id=await user.id();if(!id)return;
-  cloudDoc=db.doc('data/users/'+id+'/reiki');
-  const snap=await cloudDoc.get();const remote=(snap.exists&&snap.data()?.log)||{};
-  const merged={...remote,...log};let changed=JSON.stringify(merged)!==JSON.stringify(remote);
-  log=merged;LS('reiki',log);renderStats();loadDay();
-  if(changed)await cloudDoc.set({log});
-}catch(e){cloudDoc=null;}})();
-async function persist(){LS('reiki',log);if(cloudDoc){try{await cloudDoc.set({log});}catch(e){}}}
-
-document.getElementById('save-day').addEventListener('click',()=>{
-  const v=+range.value;log[logDate.value]=v;persist();renderStats();feedback(v);
-});
-function feedback(v){
-  msg.className='msg';
-  if(v>=GOAL){msg.classList.add('good');msg.textContent='Congratulations, you are doing great in your spiritual journey. All 33 points complete.';confetti();balloon('Thank you Reiki, Divine will be done.');}
-  else if(v>=HALF){msg.classList.add('mid');msg.textContent='Good progress. '+(GOAL-v)+' points left to complete today’s healing.';}
-  else if(v>=Math.floor(GOAL/4)){msg.classList.add('warn');msg.textContent='You can do better. Please complete your healing daily.';}
-  else{msg.classList.add('bad');msg.textContent='You’re not on track. Make time for all 33 points today.';}
-}
-
-function renderStats(){
-  const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(todayKey(d));}
-  const vals=days.map(k=>log[k]||0);
-  const last7=vals.slice(-7);const avg7=last7.reduce((a,b)=>a+b,0)/7;
-  // streak of full days ending today (or yesterday if today not yet logged)
-  let streak=0;{const d=new Date();if(!log[todayKey(d)])d.setDate(d.getDate()-1);while((log[todayKey(d)]||0)>=GOAL){streak++;d.setDate(d.getDate()-1);}}
-  const keys=Object.keys(log);const total=keys.reduce((a,k)=>a+log[k],0);const full=keys.filter(k=>log[k]>=GOAL).length;
-  const month=todayKey().slice(0,7);const mKeys=keys.filter(k=>k.startsWith(month));const mFull=mKeys.filter(k=>log[k]>=GOAL).length;
-  document.getElementById('stats').innerHTML=
-    `<div class="stat"><b>${streak}</b><span>day streak of 33</span></div>
-     <div class="stat"><b>${avg7.toFixed(1)}</b><span>avg points, last 7 days</span></div>
-     <div class="stat"><b>${mFull}/${mKeys.length||0}</b><span>full days this month</span></div>
-     <div class="stat"><b>${total}</b><span>points healed in total${full?` · ${full} full days`:''}</span></div>`;
-  // 14-day bar chart
-  const W=520,H=190,pl=28,pb=28,pt=10,bw=(W-pl-8)/14;
-  let svg=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Points per day, last 14 days">`;
-  const y=v=>pt+(H-pt-pb)*(1-v/GOAL);
-  svg+=`<line class="goal" x1="${pl}" x2="${W}" y1="${y(GOAL)}" y2="${y(GOAL)}"/><text class="axis" x="0" y="${y(GOAL)+4}">33</text>`;
-  svg+=`<line class="goal" x1="${pl}" x2="${W}" y1="${y(HALF)}" y2="${y(HALF)}"/><text class="axis" x="0" y="${y(HALF)+4}">17</text>`;
-  days.forEach((k,i)=>{const v=vals[i],x=pl+i*bw+4,h=Math.max(0,y(0)-y(v));
-    svg+=`<rect class="bar${v>=GOAL?' full':''}" x="${x}" y="${y(v)}" width="${bw-8}" height="${h}" rx="4"/>`;
-    const lbl=k.slice(8).replace(/^0/,'');svg+=`<text class="axis" x="${x+(bw-8)/2}" y="${H-8}" text-anchor="middle">${lbl}</text>`;
-    if(v)svg+=`<text class="axis" x="${x+(bw-8)/2}" y="${y(v)-4}" text-anchor="middle">${v}</text>`;});
-  svg+='</svg>';document.getElementById('chart').innerHTML=svg;
-  // history
-  const hist=keys.sort().reverse().slice(0,14);
-  document.getElementById('history').innerHTML=hist.length?hist.map(k=>{const d=new Date(k+'T12:00:00');
-    return `<li><span>${d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}</span><span class="pts">${log[k]} / 33${log[k]>=GOAL?' ✓':''}</span></li>`;}).join('')
-    :'<li><span>Nothing logged yet. Save today’s points above.</span></li>';
-}
-renderStats();loadDay();
 
 /* ---------- confetti ---------- */
 function confetti(){
@@ -635,6 +664,119 @@ document.getElementById('aff-save').addEventListener('click',()=>{const t=affTex
 document.getElementById('aff-close').addEventListener('click',()=>{closeAdd();showRPage('practice');balloon('Thank you Reiki, Divine will be done.');});
 renderAffs();
 
+
+/* ================= SANCTUARY ================= */
+(function(){
+const DBN='stillness-sanctuary';
+function odb(){return new Promise((res,rej)=>{const r=indexedDB.open(DBN,1);r.onupgradeneeded=()=>{const st=r.result.createObjectStore('items',{keyPath:'id'});st.createIndex('created','created');};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function tx(mode,fn){const d=await odb();return new Promise((res,rej)=>{const t=d.transaction('items',mode);const st=t.objectStore('items');const out=fn(st);t.oncomplete=()=>res(out&&out.result!==undefined?out.result:out);t.onerror=()=>rej(t.error);});}
+const getAll=()=>tx('readonly',st=>st.getAll());
+const put=it=>tx('readwrite',st=>st.put(it));
+const del=id=>tx('readwrite',st=>st.delete(id));
+let items=[],activeTag='',query='';
+const grid=document.getElementById('sanc-grid'),empty=document.getElementById('sanc-empty'),tagrow=document.getElementById('sanc-tags');
+const urls=new Map();const blobUrl=it=>{if(!it.blob)return'';if(!urls.has(it.id))urls.set(it.id,URL.createObjectURL(it.blob));return urls.get(it.id);};
+const ytId=u=>{const m=(u||'').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:null;};
+const ICON={play:'<svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'};
+async function load(){items=(await getAll()).sort((a,b)=>b.created-a.created);render();}
+function tags(){const t=new Set();items.forEach(i=>i.tag&&t.add(i.tag));return[...t].sort();}
+function render(){
+  const ts=tags();tagrow.innerHTML=ts.length?[['','All'],...ts.map(t=>[t,t])].map(([v,l])=>`<button type="button" data-tag="${esc(v)}" aria-pressed="${v===activeTag}">${esc(l)}</button>`).join(''):'';
+  const q=query.trim().toLowerCase();
+  const list=items.filter(i=>(!activeTag||i.tag===activeTag)&&(!q||[i.text,i.title,i.tag,i.url].join(' ').toLowerCase().includes(q)));
+  empty.style.display=list.length?'none':'';empty.textContent=items.length?'Nothing matches that search.':'Nothing here yet. Add a quote, a recording, a YouTube link or an image.';
+  grid.innerHTML=list.map(i=>{let body='';
+    if(i.type==='quote')body=`<div class="quote">${esc(i.text)}</div>`;
+    else if(i.type==='video')body=`<div class="media yt"><img src="https://img.youtube.com/vi/${ytId(i.url)}/hqdefault.jpg" alt="" loading="lazy"><div class="play"><span>${ICON.play}</span></div></div>${i.title?`<div class="title">${esc(i.title)}</div>`:''}`;
+    else if(i.type==='audio')body=`<div class="audio"><span class="disc">${ICON.play}</span><div><b>${esc(i.title||'Recording')}</b><div style="font-size:.8rem;color:var(--muted)">${i.dur?fmtDur(i.dur):'audio'}</div></div></div>`;
+    else body=`<div class="media"><img src="${blobUrl(i)}" alt="" loading="lazy"></div>${i.title?`<div class="title">${esc(i.title)}</div>`:''}`;
+    const d=new Date(i.created).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+    return `<div class="item" data-id="${i.id}" role="button" tabindex="0">${body}<div class="meta">${i.tag?`<span class="tg">${esc(i.tag)}</span>`:'<span></span>'}<span>${d}</span></div></div>`;}).join('');
+}
+const fmtDur=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+tagrow.addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;activeTag=b.dataset.tag;render();});
+document.getElementById('sanc-search').addEventListener('input',e=>{query=e.target.value;render();});
+
+/* ---- add sheet ---- */
+const sheet=document.getElementById('sheet'),sBody=document.getElementById('sheet-body'),sTitle=document.getElementById('sheet-title'),sSave=document.getElementById('sheet-save');
+let draft=null,recorder=null,recChunks=[],recTimer=null,recStart=0,recStream=null;
+const tagField=()=>`<label class="f">Tag <input type="text" id="f-tag" list="taglist" placeholder="Reiki, Mantra, Guru…"></label><datalist id="taglist">${tags().map(t=>`<option value="${esc(t)}">`).join('')}</datalist>`;
+function openSheet(type){
+  draft={type};sSave.disabled=false;
+  const T={quote:'Add a quote',video:'Add a YouTube video',audio:'Add a recording',image:'Add an image'}[type];sTitle.textContent=T;
+  if(type==='quote')sBody.innerHTML=`<label class="f">Quote<textarea id="f-text" placeholder="Write or paste the words…"></textarea></label><label class="f">Source or who said it (optional) <input type="text" id="f-title"></label>${tagField()}`;
+  else if(type==='video')sBody.innerHTML=`<label class="f">YouTube link <input type="url" id="f-url" inputmode="url" placeholder="https://youtu.be/…"></label><div class="preview" id="f-prev"><div class="ph">Paste a link to see the video</div></div><label class="f">Title (optional) <input type="text" id="f-title"></label>${tagField()}`;
+  else if(type==='audio')sBody.innerHTML=`<div class="rec"><button type="button" class="recbtn" id="f-rec" aria-label="Record">${ICON.mic}</button><div class="recinfo"><b id="f-rectime">Tap to record</b>or choose a file below</div></div><label class="f">Or upload an audio file <input type="file" id="f-file" accept="audio/*" style="margin-top:6px"></label><div class="preview" id="f-prev" style="display:none;padding:12px"><audio controls id="f-audio" style="width:100%"></audio></div><label class="f">Title <input type="text" id="f-title" placeholder="Morning mantra, Guru's talk…"></label>${tagField()}`;
+  else sBody.innerHTML=`<label class="f">Choose an image or screenshot <input type="file" id="f-file" accept="image/*" style="margin-top:6px"></label><div class="preview" id="f-prev"><div class="ph">No image chosen</div></div><label class="f">Title (optional) <input type="text" id="f-title"></label>${tagField()}`;
+  sheet.classList.add('on');document.body.style.overflow='hidden';
+  const url=document.getElementById('f-url');if(url)url.addEventListener('input',()=>{const id=ytId(url.value);document.getElementById('f-prev').innerHTML=id?`<img src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="">`:'<div class="ph">That doesn’t look like a YouTube link</div>';});
+  const file=document.getElementById('f-file');if(file)file.addEventListener('change',()=>{const f=file.files[0];if(!f)return;draft.blob=f;draft.mime=f.type;if(!document.getElementById('f-title').value)document.getElementById('f-title').value=f.name.replace(/\.[^.]+$/,'');
+    const pv=document.getElementById('f-prev');if(type==='image'){pv.innerHTML=`<img src="${URL.createObjectURL(f)}" alt="">`;}else{pv.style.display='';const a=document.getElementById('f-audio');a.src=URL.createObjectURL(f);a.onloadedmetadata=()=>draft.dur=a.duration;}});
+  const rec=document.getElementById('f-rec');if(rec)rec.addEventListener('click',toggleRec);
+}
+async function toggleRec(){
+  const btn=document.getElementById('f-rec'),tm=document.getElementById('f-rectime');
+  if(recorder&&recorder.state==='recording'){recorder.stop();return;}
+  try{recStream=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){tm.textContent='Microphone not available';return;}
+  recChunks=[];const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+  recorder=new MediaRecorder(recStream,mime?{mimeType:mime}:{});
+  recorder.ondataavailable=e=>e.data.size&&recChunks.push(e.data);
+  recorder.onstop=()=>{clearInterval(recTimer);recStream.getTracks().forEach(t=>t.stop());btn.classList.remove('live');
+    const blob=new Blob(recChunks,{type:recorder.mimeType||'audio/webm'});draft.blob=blob;draft.mime=blob.type;draft.dur=(Date.now()-recStart)/1000;
+    tm.textContent='Recorded '+fmtDur(draft.dur);const pv=document.getElementById('f-prev');pv.style.display='';document.getElementById('f-audio').src=URL.createObjectURL(blob);};
+  recorder.start();recStart=Date.now();btn.classList.add('live');tm.textContent='0:00';
+  recTimer=setInterval(()=>{tm.textContent=fmtDur((Date.now()-recStart)/1000)+' · tap to stop';},500);
+}
+function closeSheet(){if(recorder&&recorder.state==='recording')recorder.stop();sheet.classList.remove('on');document.body.style.overflow='';draft=null;}
+document.getElementById('sheet-cancel').addEventListener('click',closeSheet);
+sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet();});
+sSave.addEventListener('click',async()=>{
+  if(!draft)return;const g=id=>document.getElementById(id)?.value.trim()||'';
+  const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:draft.type,created:Date.now(),tag:g('f-tag'),title:g('f-title')};
+  if(draft.type==='quote'){it.text=g('f-text');if(!it.text)return;}
+  else if(draft.type==='video'){it.url=g('f-url');if(!ytId(it.url))return;}
+  else{if(!draft.blob)return;it.blob=draft.blob;it.mime=draft.mime;it.dur=draft.dur;}
+  sSave.disabled=true;try{await put(it);}catch(e){alert('Could not save on this phone. Storage may be full.');sSave.disabled=false;return;}
+  closeSheet();await load();
+});
+document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>openSheet(b.dataset.add)));
+
+/* ---- viewer ---- */
+const viewer=document.getElementById('viewer'),vBody=document.getElementById('v-body'),vTitle=document.getElementById('v-title');let current=null;
+grid.addEventListener('click',e=>{const el=e.target.closest('.item');if(!el)return;openItem(items.find(i=>i.id===el.dataset.id));});
+grid.addEventListener('keydown',e=>{if(e.key==='Enter'){const el=e.target.closest('.item');if(el)openItem(items.find(i=>i.id===el.dataset.id));}});
+function openItem(i){if(!i)return;current=i;
+  if(i.type==='quote')vBody.innerHTML=`<div class="vquote">“${esc(i.text)}”</div>`;
+  else if(i.type==='video')vBody.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${ytId(i.url)}?autoplay=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  else if(i.type==='audio')vBody.innerHTML=`<div class="vaudio"><div class="disc" id="v-disc"></div><audio controls autoplay id="v-audio" src="${blobUrl(i)}"></audio></div>`;
+  else vBody.innerHTML=`<img src="${blobUrl(i)}" alt="">`;
+  vTitle.textContent=[i.title,i.tag].filter(Boolean).join(' · ');
+  viewer.classList.add('on');document.body.style.overflow='hidden';
+  const a=document.getElementById('v-audio');if(a){const d=document.getElementById('v-disc');a.onplay=()=>d.classList.add('spin');a.onpause=()=>d.classList.remove('spin');}
+}
+function closeViewer(){viewer.classList.remove('on');document.body.style.overflow='';vBody.innerHTML='';current=null;}
+document.getElementById('v-close').addEventListener('click',closeViewer);
+document.getElementById('v-delete').addEventListener('click',async()=>{if(!current)return;if(!confirm('Delete this from your sanctuary?'))return;await del(current.id);closeViewer();await load();});
+
+/* ---- backup / restore ---- */
+const b64=blob=>new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.readAsDataURL(blob);});
+document.getElementById('sanc-backup').addEventListener('click',async()=>{
+  if(!items.length){alert('Nothing to back up yet.');return;}
+  const out=[];for(const i of items){const o={...i};if(i.blob){o.data=await b64(i.blob);o.mime=i.blob.type;delete o.blob;}out.push(o);}
+  const blob=new Blob([JSON.stringify({app:'stillness-sanctuary',version:1,exported:new Date().toISOString(),items:out})],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sanctuary-backup-'+todayKey()+'.json';document.body.appendChild(a);a.click();a.remove();
+});
+document.getElementById('sanc-restore').addEventListener('click',()=>document.getElementById('sanc-restore-file').click());
+document.getElementById('sanc-restore-file').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;e.target.value='';
+  try{const j=JSON.parse(await f.text());if(j.app!=='stillness-sanctuary')throw 0;
+    let n=0;for(const o of j.items){const it={...o};if(o.data){const bin=atob(o.data);const u8=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);it.blob=new Blob([u8],{type:o.mime||'application/octet-stream'});delete it.data;}
+      if(!items.find(x=>x.id===it.id)){await put(it);n++;}}
+    await load();alert(n?`Restored ${n} item${n===1?'':'s'}.`:'Everything in that backup is already here.');
+  }catch(err){alert('That file isn’t a Sanctuary backup.');}
+});
+load();
+})();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 </script>
 </body>
